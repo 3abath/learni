@@ -951,131 +951,146 @@
   </main>
 
   <script>
-    (function () {
-      const WAITLIST_ENDPOINT = window.LEARNI_WAITLIST_ENDPOINT || '';
+    
+(function () {
+  const WAITLIST_ENDPOINT = 'https://formspree.io/f/xkjbrnwv';
 
-      const heroCta = document.getElementById('hero-waitlist-cta');
-      const waitlistCard = document.getElementById('waitlist-card');
-      const form = document.getElementById('waitlist-form');
-      const fullNameInput = document.getElementById('full-name');
-      const emailInput = document.getElementById('email');
-      const fullNameError = document.getElementById('full-name-error');
-      const emailError = document.getElementById('email-error');
-      const submitBtn = document.getElementById('waitlist-submit-btn');
-      const submitText = document.getElementById('waitlist-submit-text');
-      const statusBox = document.getElementById('waitlist-status');
+  const heroCta = document.getElementById('hero-waitlist-cta');
+  const waitlistCard = document.getElementById('waitlist-card');
+  const form = document.getElementById('waitlist-form');
+  const fullNameInput = document.getElementById('full-name');
+  const emailInput = document.getElementById('email');
+  const fullNameError = document.getElementById('full-name-error');
+  const emailError = document.getElementById('email-error');
+  const submitBtn = document.getElementById('waitlist-submit-btn');
+  const submitText = document.getElementById('waitlist-submit-text');
+  const statusBox = document.getElementById('waitlist-status');
 
-      function scrollToWaitlist(event) {
-        if (event) {
-          event.preventDefault();
+  let isSubmitting = false;
+
+  function scrollToWaitlist(event) {
+    event.preventDefault();
+    waitlistCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    window.setTimeout(function () {
+      fullNameInput.focus();
+    }, 420);
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+  }
+
+  function clearError(input, errorEl) {
+    input.classList.remove('invalid');
+    errorEl.classList.remove('visible');
+  }
+
+  function setStatus(type, message) {
+    statusBox.className = 'form-status ' + type;
+    statusBox.textContent = message;
+  }
+
+  function clearStatus() {
+    statusBox.className = 'form-status';
+    statusBox.textContent = '';
+  }
+
+  function setSubmitting(value) {
+    submitBtn.disabled = value;
+    submitBtn.classList.toggle('loading', value);
+    submitText.textContent = value ? 'Envoi...' : "S'inscrire";
+  }
+
+  async function handleFormSubmit(event) {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    clearStatus();
+
+    const fullName = fullNameInput.value.trim();
+    const email = emailInput.value.trim();
+
+    let isValid = true;
+
+    if (fullName.length < 2) {
+      fullNameInput.classList.add('invalid');
+      fullNameError.classList.add('visible');
+      isValid = false;
+    }
+
+    if (!isValidEmail(email)) {
+      emailInput.classList.add('invalid');
+      emailError.classList.add('visible');
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    isSubmitting = true;
+    setSubmitting(true);
+
+    try {
+      const formData = new FormData(form);
+
+      formData.set('fullName', fullName);
+      formData.set('email', email);
+
+      const response = await fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
         }
-        waitlistCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        window.setTimeout(function () {
-          fullNameInput.focus();
-        }, 420);
-      }
-
-      function isValidEmail(value) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-      }
-
-      function clearError(input, errorEl) {
-        input.classList.remove('invalid');
-        errorEl.classList.remove('visible');
-      }
-
-      function setStatus(type, message) {
-        statusBox.className = 'form-status ' + type;
-        statusBox.textContent = message;
-      }
-
-      function clearStatus() {
-        statusBox.className = 'form-status';
-        statusBox.textContent = '';
-      }
-
-      function setSubmitting(isSubmitting) {
-        submitBtn.disabled = isSubmitting;
-        submitBtn.classList.toggle('loading', isSubmitting);
-        submitText.textContent = isSubmitting ? 'Envoi...' : "S'inscrire";
-      }
-
-      async function handleFormSubmit(event) {
-        event.preventDefault();
-        clearStatus();
-
-        const fullName = fullNameInput.value.trim();
-        const email = emailInput.value.trim();
-        let isValid = true;
-
-        if (fullName.length < 2) {
-          fullNameInput.classList.add('invalid');
-          fullNameError.classList.add('visible');
-          isValid = false;
-        }
-
-        if (!isValidEmail(email)) {
-          emailInput.classList.add('invalid');
-          emailError.classList.add('visible');
-          isValid = false;
-        }
-
-        if (!isValid) {
-          return;
-        }
-
-        if (!WAITLIST_ENDPOINT) {
-          setStatus(
-            'error',
-            "Aucun service d'inscription n'est configuré (définis window.LEARNI_WAITLIST_ENDPOINT pour enregistrer les inscriptions)."
-          );
-          return;
-        }
-
-        setSubmitting(true);
-
-        try {
-          const response = await fetch(WAITLIST_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              fullName: fullName,
-              email: email,
-              submittedAt: new Date().toISOString()
-            })
-          });
-
-          if (!response.ok) {
-            throw new Error('Request failed with status ' + response.status);
-          }
-
-          form.reset();
-          setStatus(
-            'success',
-            'Inscription enregistrée. Nous te contacterons dès le lancement de LEARNI.'
-          );
-        } catch (error) {
-          setStatus(
-            'error',
-            "Une erreur est survenue lors de l'inscription. Réessaie dans un instant."
-          );
-        } finally {
-          setSubmitting(false);
-        }
-      }
-
-      heroCta.addEventListener('click', scrollToWaitlist);
-      fullNameInput.addEventListener('input', function () {
-        clearError(fullNameInput, fullNameError);
       });
-      emailInput.addEventListener('input', function () {
-        clearError(emailInput, emailError);
-      });
-      form.addEventListener('submit', handleFormSubmit);
-    })();
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const errorMessage = result.errors
+          ?.map(error => error.message)
+          .join(' ');
+
+        throw new Error(
+          errorMessage || 'Impossible de traiter ton inscription.'
+        );
+      }
+
+      form.reset();
+
+      clearError(fullNameInput, fullNameError);
+      clearError(emailInput, emailError);
+
+      setStatus(
+        'success',
+        'Inscription enregistrée ! Nous te contacterons dès le lancement de LEARNI.'
+      );
+
+    } catch (error) {
+      setStatus(
+        'error',
+        error.message || "Une erreur est survenue. Réessaie dans un instant."
+      );
+
+    } finally {
+      isSubmitting = false;
+      setSubmitting(false);
+    }
+  }
+
+  heroCta.addEventListener('click', scrollToWaitlist);
+
+  fullNameInput.addEventListener('input', function () {
+    clearError(fullNameInput, fullNameError);
+  });
+
+  emailInput.addEventListener('input', function () {
+    clearError(emailInput, emailError);
+  });
+
+  form.addEventListener('submit', handleFormSubmit);
+})();
   </script>
 </body>
 </html>
