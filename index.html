@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEARNI — Transforme tes connaissances en expérience concrète</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --electric-purple: #6E00FF;
+      --lavender-bg: #E9E0FF;
+      --acid-lime: #D7FF64;
+      --ink-black: #111111;
+      --off-white: #FAF8F5;
+      --pure-white: #FFFFFF;
+      --muted-ink: #585463;
+      --pill-border: rgba(17, 17, 17, 0.34);
+      --input-border: rgba(17, 17, 17, 0.14);
+      --outer-radius: 26px;
+      --card-radius: 20px;
+      --pill-radius: 9999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      background-color: var(--electric-purple);
+      color: var(--ink-black);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--electric-purple);
+      min-height: 100vh;
+      padding: 40px 40px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Main Poster Sheet */
+    .learni-sheet {
+      width: 100%;
+      max-width: 1060px;
+      border-radius: var(--outer-radius);
+      overflow: hidden;
+      background-color: var(--off-white);
+      box-shadow: 0 28px 70px rgba(24, 0, 66, 0.32);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+      background-color: var(--off-white);
+      padding: 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Left Black Hero Card */
+    .hero-card {
+      background-color: var(--ink-black);
+      color: var(--pure-white);
+      border-radius: var(--card-radius);
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 452px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Exact Hero Decorative Acid Lime Line (Top-Left Edge Cropped) */
+    .hero-decorative-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 215px;
+      height: 88px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-mascot {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .hero-card:hover .hero-mascot {
+      transform: rotate(-5deg) scale(1.04);
+    }
+
+    .hero-copy {
+      margin-top: auto;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--pure-white);
+      margin-bottom: 14px;
+    }
+
+    .hero-description {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-cta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background-color: var(--pure-white);
+      color: var(--ink-black);
+      text-decoration: none;
+      border-radius: var(--pill-radius);
+      padding: 5px 5px 5px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-cta:focus-visible {
+      outline: 2px solid var(--acid-lime);
+      outline-offset: 2px;
+    }
+
+    .hero-cta-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--acid-lime);
+      color: var(--ink-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .hero-cta:hover .hero-cta-icon {
+      transform: translate(2px, -2px);
+    }
+
+    /* Right Student Photograph */
+    .hero-photo-box {
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      min-height: 452px;
+      background-color: #D8D2C9;
+    }
+
+    .hero-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    /* ================= LOWER SECTION (LAVENDER) ================= */
+    .lower-section {
+      background-color: var(--lavender-bg);
+      padding: 44px 42px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Exact Footer Decorative Organic Continuous Curved Line (Far Right Edge) */
+    .footer-decorative-line {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 228px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lower-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) 336px;
+      gap: 40px;
+      align-items: end;
+    }
+
+    /* Left Column */
+    .lower-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 54px;
+    }
+
+    .lower-top-row {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .lower-slogan {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink-black);
+      max-width: 12ch;
+    }
+
+    .eyebrow-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      margin-bottom: 10px;
+    }
+
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .value-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--pill-radius);
+      border: 1px solid var(--pill-border);
+      background-color: rgba(255, 255, 255, 0.25);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-black);
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .value-pill:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+      border-color: var(--ink-black);
+    }
+
+    .contact-brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-black);
+      text-decoration: none;
+      margin-bottom: 2px;
+    }
+
+    .contact-email:hover {
+      color: var(--electric-purple);
+    }
+
+    .contact-city {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted-ink);
+    }
+
+    /* Large Mascot + Wordmark Lockup */
+    .footer-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      user-select: none;
+    }
+
+    .footer-mascot {
+      width: 98px;
+      height: 98px;
+      flex-shrink: 0;
+    }
+
+    .footer-wordmark {
+      font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+      font-size: 94px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ink-black);
+    }
+
+    /* Right Column: Socials + Enlarged Waitlist Card */
+    .lower-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 26px;
+      height: 100%;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .social-links .eyebrow-label {
+      margin-bottom: 0;
+      margin-right: 4px;
+    }
+
+    .social-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--ink-black);
+      color: var(--pure-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .social-icon-btn:hover {
+      background-color: var(--electric-purple);
+      transform: translateY(-1px);
+    }
+
+    /* Waitlist Card */
+    .waitlist-card {
+      width: 100%;
+      max-width: 336px;
+      background-color: var(--off-white);
+      border-radius: var(--card-radius);
+      padding: 26px 24px 24px;
+      box-shadow: 0 14px 34px rgba(25, 6, 56, 0.08);
+      position: relative;
+      z-index: 3;
+    }
+
+    .waitlist-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink-black);
+      margin-bottom: 9px;
+    }
+
+    .waitlist-subcopy {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--muted-ink);
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background-color: var(--pure-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--ink-black);
+      outline: none;
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .field-input::placeholder {
+      color: #9A96A4;
+    }
+
+    .field-input:focus {
+      border-color: var(--electric-purple);
+      box-shadow: 0 0 0 3px rgba(110, 0, 255, 0.12);
+    }
+
+    .field-input.invalid {
+      border-color: #D92D20;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: #D92D20;
+      margin-top: 4px;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .submit-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .submit-btn {
+      flex: 1;
+      height: 38px;
+      border: none;
+      border-radius: var(--pill-radius);
+      background-color: var(--ink-black);
+      color: var(--pure-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: var(--electric-purple);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .submit-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--lavender-bg);
+      color: var(--ink-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .submit-actions:hover .submit-arrow-btn {
+      background-color: var(--acid-lime);
+      transform: translate(2px, -2px);
+    }
+
+    .btn-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--pure-white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .submit-btn.loading .btn-spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .form-status {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background-color: rgba(215, 255, 100, 0.5);
+      color: var(--ink-black);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+    }
+
+    .form-status.error {
+      display: block;
+      background-color: rgba(217, 45, 32, 0.1);
+      color: #B42318;
+      border: 1px solid rgba(217, 45, 32, 0.24);
+    }
+
+    /* Footer Bottom Row */
+    .footer-bottom-bar {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+    }
+
+    /* Bottom Purple Bar Caption */
+    .outer-caption {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--pure-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1024px) {
+      body {
+        padding: 28px 24px 22px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 320px minmax(0, 1fr);
+      }
+
+      .lower-grid {
+        grid-template-columns: minmax(0, 1.25fr) 310px;
+        gap: 28px;
+      }
+
+      .footer-wordmark {
+        font-size: 74px;
+      }
+
+      .footer-decorative-line {
+        width: 196px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+
+      .hero-photo-box {
+        min-height: 340px;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .lower-right {
+        align-items: flex-start;
+      }
+
+      .waitlist-card {
+        max-width: 100%;
+      }
+
+      .footer-decorative-line {
+        width: 176px;
+        height: 440px;
+        top: auto;
+        bottom: 34px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px 12px 20px;
+      }
+
+      .learni-sheet {
+        border-radius: 20px;
+      }
+
+      .hero-section {
+        padding: 14px;
+      }
+
+      .hero-card {
+        padding: 20px 20px 22px;
+      }
+
+      .hero-decorative-line {
+        width: 175px;
+        height: 74px;
+      }
+
+      .hero-headline {
+        font-size: 26px;
+      }
+
+      .lower-section {
+        padding: 28px 20px 20px;
+      }
+
+      .lower-top-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .lower-slogan {
+        font-size: 32px;
+      }
+
+      .footer-mascot {
+        width: 68px;
+        height: 68px;
+      }
+
+      .footer-wordmark {
+        font-size: 54px;
+      }
+
+      .footer-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .footer-decorative-line {
+        width: 142px;
+        height: 360px;
+        bottom: 86px;
+        opacity: 0.75;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="learni-sheet">
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-label="Section principale LEARNI">
+      <div class="hero-grid">
+        <!-- Left Black Card -->
+        <div class="hero-card">
+          <!-- Exact Hero Decorative Acid Lime Line -->
+          <svg
+            class="hero-decorative-line"
+            viewBox="0 0 215 88"
+            preserveAspectRatio="xMinYMin meet"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M-8 50C12 31 36 28 53 45C70 62 93 58 106 33C117 12 137 14 152 14C167 14 176 4 182 -8"
+              stroke="#D7FF64"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <div class="hero-card-top">
+            <svg class="hero-mascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mascotte LEARNI">
+              <path
+                d="M50 10C61.5 10 68.5 18.2 71.2 26.8C80.2 27.5 89 33.8 89 45.2C89 54.6 82.6 60.8 76.2 63.4C79.4 71.8 76.4 82.8 66.2 87.2C57.6 90.9 51.2 86.2 48.2 81.4C44.8 86.4 37.8 90.6 29.2 86.6C19.4 82 17.2 71.2 20.6 63C14.2 60.2 8.5 53.8 9 44.2C9.5 33.2 18.4 27.2 27.4 26.6C30.4 18 38.2 10 50 10Z"
+                fill="#D7FF64"
+              />
+              <ellipse cx="39" cy="48" rx="6.2" ry="8.2" fill="#111111" />
+              <circle cx="37.2" cy="45.5" r="2.1" fill="#FFFFFF" />
+              <ellipse cx="61" cy="48" rx="6.2" ry="8.2" fill="#111111" />
+              <circle cx="59.2" cy="45.5" r="2.1" fill="#FFFFFF" />
+              <path
+                d="M44.5 61.5C47.5 64.5 52.5 64.5 55.5 61.5"
+                stroke="#6E00FF"
+                stroke-width="3.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="hero-copy">
+            <h1 class="hero-headline">Transforme tes connaissances en expérience concrète</h1>
+            <p class="hero-description">
+              Tu as des compétences. Les entreprises ont des besoins. LEARNI te permet de les mettre en pratique à travers des missions professionnelles courtes, certifiées et encadrées, basées sur de vrais projets.
+            </p>
+          </div>
+
+          <a href="#waitlist-card" class="hero-cta" id="hero-waitlist-cta">
+            <span>Rejoindre la waitlist</span>
+            <span class="hero-cta-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                  stroke="#111111"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Right Student Image -->
+        <div class="hero-photo-box">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85"
+            alt="Jeune étudiant universitaire travaillant sur un projet concret dans un espace moderne lumineux"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- LOWER SECTION (LAVENDER) -->
+    <footer class="lower-section" id="footer-waitlist">
+      <!-- Refined Footer Decorative Electric Purple Line: sweeps down from top-right edge, curves inward, loops back out right edge, re-enters lower right behind card and extends to bottom edge -->
+      <svg
+        class="footer-decorative-line"
+        viewBox="0 0 228 560"
+        preserveAspectRatio="xMaxYMid slice"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M242 -18C186 44 134 108 142 156C149 198 196 196 242 184M242 232C176 232 128 274 136 338C144 402 204 446 174 504C154 542 114 558 84 578"
+          stroke="#6E00FF"
+          stroke-width="9.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="lower-grid">
+        <!-- Left Column -->
+        <div class="lower-left">
+          <div class="lower-top-row">
+            <h2 class="lower-slogan">Des missions courtes qui comptent.</h2>
+
+            <div>
+              <span class="eyebrow-label">Valeurs</span>
+              <div class="values-list">
+                <span class="value-pill">Missions courtes et ciblées</span>
+                <span class="value-pill">Réalisations concrètes</span>
+                <span class="value-pill">Portfolio de compétences</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-brand-group">
+            <div>
+              <span class="eyebrow-label">Contact</span>
+              <a href="mailto:hello@learni.tn" class="contact-email">hello@learni.tn</a>
+              <p class="contact-city">Tunis, Tunisie</p>
+            </div>
+
+            <div class="footer-brand-lockup">
+              <svg class="footer-mascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M50 10C61.5 10 68.5 18.2 71.2 26.8C80.2 27.5 89 33.8 89 45.2C89 54.6 82.6 60.8 76.2 63.4C79.4 71.8 76.4 82.8 66.2 87.2C57.6 90.9 51.2 86.2 48.2 81.4C44.8 86.4 37.8 90.6 29.2 86.6C19.4 82 17.2 71.2 20.6 63C14.2 60.2 8.5 53.8 9 44.2C9.5 33.2 18.4 27.2 27.4 26.6C30.4 18 38.2 10 50 10Z"
+                  fill="#111111"
+                />
+                <ellipse cx="39" cy="48" rx="6.2" ry="8.2" fill="#FFFFFF" />
+                <circle cx="40.5" cy="48.5" r="2.6" fill="#111111" />
+                <ellipse cx="61" cy="48" rx="6.2" ry="8.2" fill="#FFFFFF" />
+                <circle cx="62.5" cy="48.5" r="2.6" fill="#111111" />
+                <path
+                  d="M44.5 61.5C47.5 64.5 52.5 64.5 55.5 61.5"
+                  stroke="#FFFFFF"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="footer-wordmark">Learni</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Socials + Enlarged Waitlist Card -->
+        <div class="lower-right">
+          <div class="social-links" aria-label="Réseaux sociaux">
+            <span class="eyebrow-label">Suivez-nous</span>
+            <a href="#" class="social-icon-btn" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="X">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="waitlist-card" id="waitlist-card">
+            <h3 class="waitlist-heading">Fais partie<br />des premiers.</h3>
+            <p class="waitlist-subcopy">
+              Rejoins les premiers étudiants à découvrir LEARNI et sois informé de son lancement.
+            </p>
+
+            <form id="waitlist-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="full-name">Nom complet</label>
+                <input
+                  class="field-input"
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  placeholder="Ton nom complet"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="full-name-error">Merci d'indiquer ton nom complet.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="email">Adresse email</label>
+                <input
+                  class="field-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Ton adresse email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-error" id="email-error">Merci d'entrer une adresse email valide.</span>
+              </div>
+
+              <div class="submit-actions">
+                <button type="submit" class="submit-btn" id="waitlist-submit-btn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="waitlist-submit-text">S'inscrire</span>
+                </button>
+                <span class="submit-arrow-btn" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                      stroke="#111111"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="form-status" id="waitlist-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 LEARNI. TOUS DROITS RÉSERVÉS.</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const WAITLIST_ENDPOINT = window.LEARNI_WAITLIST_ENDPOINT || '';
+
+      const heroCta = document.getElementById('hero-waitlist-cta');
+      const waitlistCard = document.getElementById('waitlist-card');
+      const form = document.getElementById('waitlist-form');
+      const fullNameInput = document.getElementById('full-name');
+      const emailInput = document.getElementById('email');
+      const fullNameError = document.getElementById('full-name-error');
+      const emailError = document.getElementById('email-error');
+      const submitBtn = document.getElementById('waitlist-submit-btn');
+      const submitText = document.getElementById('waitlist-submit-text');
+      const statusBox = document.getElementById('waitlist-status');
+
+      function scrollToWaitlist(event) {
+        if (event) {
+          event.preventDefault();
+        }
+        waitlistCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.setTimeout(function () {
+          fullNameInput.focus();
+        }, 420);
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+      }
+
+      function clearError(input, errorEl) {
+        input.classList.remove('invalid');
+        errorEl.classList.remove('visible');
+      }
+
+      function setStatus(type, message) {
+        statusBox.className = 'form-status ' + type;
+        statusBox.textContent = message;
+      }
+
+      function clearStatus() {
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+      }
+
+      function setSubmitting(isSubmitting) {
+        submitBtn.disabled = isSubmitting;
+        submitBtn.classList.toggle('loading', isSubmitting);
+        submitText.textContent = isSubmitting ? 'Envoi...' : "S'inscrire";
+      }
+
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+        clearStatus();
+
+        const fullName = fullNameInput.value.trim();
+        const email = emailInput.value.trim();
+        let isValid = true;
+
+        if (fullName.length < 2) {
+          fullNameInput.classList.add('invalid');
+          fullNameError.classList.add('visible');
+          isValid = false;
+        }
+
+        if (!isValidEmail(email)) {
+          emailInput.classList.add('invalid');
+          emailError.classList.add('visible');
+          isValid = false;
+        }
+
+        if (!isValid) {
+          return;
+        }
+
+        if (!WAITLIST_ENDPOINT) {
+          setStatus(
+            'error',
+            "Aucun service d'inscription n'est configuré (définis window.LEARNI_WAITLIST_ENDPOINT pour enregistrer les inscriptions)."
+          );
+          return;
+        }
+
+        setSubmitting(true);
+
+        try {
+          const response = await fetch(WAITLIST_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              fullName: fullName,
+              email: email,
+              submittedAt: new Date().toISOString()
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error('Request failed with status ' + response.status);
+          }
+
+          form.reset();
+          setStatus(
+            'success',
+            'Inscription enregistrée. Nous te contacterons dès le lancement de LEARNI.'
+          );
+        } catch (error) {
+          setStatus(
+            'error',
+            "Une erreur est survenue lors de l'inscription. Réessaie dans un instant."
+          );
+        } finally {
+          setSubmitting(false);
+        }
+      }
+
+      heroCta.addEventListener('click', scrollToWaitlist);
+      fullNameInput.addEventListener('input', function () {
+        clearError(fullNameInput, fullNameError);
+      });
+      emailInput.addEventListener('input', function () {
+        clearError(emailInput, emailError);
+      });
+      form.addEventListener('submit', handleFormSubmit);
+    })();
+  </script>
+</body>
+</html>
