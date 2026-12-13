@@ -960,6 +960,102 @@
       }
     }
 
+    /* ================= FOOTER — MOBILE FIX ONLY (≤480px) ================= */
+
+    @media (max-width: 480px) {
+
+      /* Remove the forced desktop height that leaves empty space */
+      .lower-section {
+        min-height: 0;
+        padding: 32px 20px 18px;
+      }
+
+      /* Tighter, consistent vertical rhythm between the blocks */
+      .lower-grid {
+        gap: 34px;
+      }
+
+      .lower-left {
+        gap: 30px;
+      }
+
+      .lower-top-row {
+        gap: 22px;
+      }
+
+      .contact-brand-group {
+        gap: 20px;
+      }
+
+      /* Right column stacks naturally, full width, no stretched height */
+      .lower-right {
+        height: auto;
+        align-items: stretch;
+        gap: 22px;
+      }
+
+      .social-links {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+      }
+
+      /* Waitlist card uses the full available width */
+      .waitlist-card {
+        max-width: 100%;
+        padding: 22px 18px;
+      }
+
+      /* Prevent overflow / awkward breaks */
+      .contact-email {
+        overflow-wrap: anywhere;
+      }
+
+      .value-pill {
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      /* Logo lockup scales down only on very small phones */
+      .footer-brand-lockup {
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .footer-mascot {
+        width: clamp(56px, 17vw, 64px);
+        height: clamp(56px, 17vw, 64px);
+      }
+
+      .footer-wordmark {
+        font-size: clamp(44px, 14vw, 52px);
+      }
+
+      /* Bottom bar */
+      .footer-bottom-bar {
+        margin-top: 24px;
+        padding-top: 12px;
+        gap: 6px;
+      }
+
+      /* Purple line covers the footer (overrides the older 130px rule) */
+      .footer-decorative-line {
+        width: 100%;
+      }
+
+      /* Reorder: slogan/values → contact → suivez-nous → waitlist → logo */
+      .lower-left,
+      .contact-brand-group,
+      .lower-right {
+        display: contents;
+      }
+
+      .lower-top-row { order: 1; }
+      .contact-brand-group > div:first-child { order: 2; }
+      .social-links { order: 3; }
+      .waitlist-card { order: 4; }
+      .footer-brand-lockup { order: 5; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1102,9 +1198,9 @@
     <footer class="lower-section" id="footer-waitlist">
 
       <svg class="footer-decorative-line" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M 1015 825 C 1110 760, 1175 645, 1160 475 C 1145 305, 1235 175, 1365 175 C 1495 175, 1510 415, 1410 415 C 1310 415, 1300 135, 1470 30"
-        stroke="#6E00FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+        <path d="M 1015 825 C 1110 760, 1175 645, 1160 475 C 1145 305, 1235 175, 1365 175 C 1495 175, 1510 415, 1410 415 C 1310 415, 1300 135, 1470 30"
+              stroke="#6E00FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
 
       <div class="lower-grid">
 
