@@ -149,49 +149,121 @@
       color: rgba(255,255,255,.78);
     }
 
-    .hero-cta {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 6px 6px 6px 20px;
-      border-radius: var(--pill-radius);
-      background: var(--pure-white);
-      color: var(--ink-black);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out);
-    }
+    
+/* HERO CTA — ANIMATED */
 
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,.35);
-    }
+.hero-cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--pill-radius);
+  background: var(--pure-white);
+  color: var(--ink-black);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  transition:
+    transform .35s var(--ease-out),
+    box-shadow .35s var(--ease-out);
+  animation: cta-enter .8s .35s var(--ease-out) both;
+}
 
-    .hero-cta:focus-visible {
-      outline: 2px solid var(--acid-lime);
-      outline-offset: 3px;
-    }
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.7),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left .65s var(--ease-out);
+  pointer-events: none;
+}
 
-    .hero-cta-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--acid-lime);
-      color: var(--ink-black);
-      transition: transform .22s var(--ease-out);
-    }
+.hero-cta:hover::before {
+  left: 150%;
+}
 
-    .hero-cta:hover .hero-cta-icon {
-      transform: translate(2px,-2px);
-    }
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.22);
+}
+
+.hero-cta:active {
+  transform: translateY(-1px) scale(.985);
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--acid-lime);
+  outline-offset: 4px;
+}
+
+.hero-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--acid-lime);
+  color: var(--ink-black);
+  transition:
+    transform .35s var(--ease-out),
+    background .25s ease;
+}
+
+.hero-cta:hover .hero-cta-icon {
+  transform: rotate(45deg);
+  background: var(--acid-lime);
+}
+
+.hero-cta-icon svg {
+  transition: transform .35s var(--ease-out);
+}
+
+.hero-cta:hover .hero-cta-icon svg {
+  transform: scale(1.12);
+}
+
+@keyframes cta-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta {
+    animation: none;
+    transition: none;
+  }
+
+  .hero-cta::before {
+    display: none;
+  }
+
+  .hero-cta-icon,
+  .hero-cta-icon svg {
+    transition: none;
+  }
+}
+
 
     .hero-photo-box {
       min-width: 0;
@@ -579,6 +651,189 @@
       text-transform: uppercase;
     }
 
+/* ================= MISSION EXAMPLE ================= */
+
+.example-section {
+  width: 100%;
+  padding: clamp(42px, 5vw, 72px) clamp(24px, 4vw, 64px);
+  background: var(--off-white);
+}
+
+.example-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.example-title {
+  max-width: 520px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.example-intro {
+  max-width: 300px;
+  color: var(--muted-ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.example-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 3.5vw, 42px);
+  border: 1px solid rgba(17,17,17,.1);
+  border-radius: var(--card-radius);
+  background: var(--pure-white);
+}
+
+.example-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.example-tag {
+  display: inline-flex;
+  padding: 7px 12px;
+  margin-bottom: 22px;
+  border-radius: var(--pill-radius);
+  background: var(--lavender-bg);
+  color: var(--electric-purple);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.example-task-title {
+  margin-bottom: 14px;
+  font-size: clamp(23px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.example-task-description {
+  max-width: 390px;
+  color: var(--muted-ink);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.example-duration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 30px;
+  color: var(--ink-black);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.example-duration span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--acid-lime);
+}
+
+.example-details {
+  padding-left: clamp(20px, 3vw, 38px);
+  border-left: 1px solid rgba(17,17,17,.12);
+}
+
+.example-details-title {
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.example-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.example-step:last-child {
+  margin-bottom: 0;
+}
+
+.example-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--off-white);
+  color: var(--electric-purple);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.example-step-title {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.example-step-description {
+  color: var(--muted-ink);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.example-deliverable {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--lavender-bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.example-deliverable span {
+  color: var(--electric-purple);
+}
+
+/* MISSION EXAMPLE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .example-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .example-card {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .example-duration {
+    padding-top: 22px;
+  }
+
+  .example-details {
+    padding-top: 26px;
+    padding-left: 0;
+    border-top: 1px solid rgba(17,17,17,.12);
+    border-left: none;
+  }
+}
+
+
     /* ================= TABLET ================= */
 
     @media (max-width: 900px) {
@@ -768,6 +1023,82 @@
 
       </div>
     </section>
+
+<!-- MISSION EXAMPLE SECTION -->
+<section class="example-section" aria-label="Exemple de mission LEARNI">
+
+  <div class="example-header">
+    <h2 class="example-title">Une mission concrète, étape par étape.</h2>
+  </div>
+
+  <div class="example-card">
+
+    <div class="example-main">
+      <span class="example-tag">Exemple de mission</span>
+
+      <h3 class="example-task-title">
+        Réaliser un inventaire physique
+      </h3>
+
+      <p class="example-task-description">
+        Une entreprise souhaite vérifier son stock réel et identifier
+        les éventuels écarts avec les quantités enregistrées.
+      </p>
+
+      <div class="example-duration">
+        <span aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </span>
+        Durée estimée : 10 jours
+      </div>
+    </div>
+
+    <div class="example-details">
+      <h4 class="example-details-title">Travail à réaliser</h4>
+
+      <div class="example-step">
+        <span class="example-step-number">01</span>
+        <div>
+          <h5 class="example-step-title">Préparer l'inventaire</h5>
+          <p class="example-step-description">
+            Organiser la liste des articles et préparer le tableau de suivi.
+          </p>
+        </div>
+      </div>
+
+      <div class="example-step">
+        <span class="example-step-number">02</span>
+        <div>
+          <h5 class="example-step-title">Compter les articles</h5>
+          <p class="example-step-description">
+            Relever les quantités réellement disponibles dans le stock.
+          </p>
+        </div>
+      </div>
+
+      <div class="example-step">
+        <span class="example-step-number">03</span>
+        <div>
+          <h5 class="example-step-title">Analyser les écarts</h5>
+          <p class="example-step-description">
+            Comparer les quantités physiques aux données enregistrées.
+          </p>
+        </div>
+      </div>
+
+      <div class="example-deliverable">
+        <span aria-hidden="true">↗</span>
+        Livrable : tableau d'inventaire sur Excel
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- LOWER SECTION -->
     <footer class="lower-section" id="footer-waitlist">
